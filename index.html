@@ -307,7 +307,7 @@ function vAperti() {
   filtroCat(F, A, lista);
   lista();
 }
-const ordina = a => a.sort((x, y) => pesoP(x['Priorità']) - pesoP(y['Priorità']) || pesoS(x) - pesoS(y) || x.Categoria.localeCompare(y.Categoria) || x.Componente.localeCompare(y.Componente));
+const ordina = a => a.sort((x, y) => pesoS(x) - pesoS(y) || x.Componente.localeCompare(y.Componente, 'it') || String(x.Descrizione).localeCompare(String(y.Descrizione), 'it'));
 function lista() {
   const L = ordina(filtrati()), g = {};
   L.forEach(l => (g[l.Incaricato || SENZA] ||= []).push(l));
